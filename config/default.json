@@ -1,0 +1,33 @@
+{
+  "data": {
+    "medical_records_path": "./data/sample_medical_records.csv",
+    "insurance_settlements_path": "./data/sample_insurance_settlements.csv",
+    "processed_records_path": "./data/processed_records.csv"
+  },
+  "rules": {
+    "drg_rules_path": "./config/rules/drg_rules.json",
+    "boundary_threshold": 0.15,
+    "min_samples_for_tree": 50
+  },
+  "output": {
+    "output_dir": "./output",
+    "analysis_results_file": "analysis_results.json",
+    "department_report_file": "department_report.json",
+    "doctor_report_file": "doctor_report.json",
+    "correction_report_file": "correction_report.json"
+  },
+  "risk_scoring": {
+    "high_risk_threshold": 0.3,
+    "medium_risk_threshold": 0.15,
+    "low_risk_threshold": 0.05
+  },
+  "decision_tree": {
+    "max_depth": 5,
+    "min_samples_split": 10,
+    "random_state": 42
+  },
+  "logging": {
+    "level": "INFO",
+    "log_file": "./logs/analysis.log"
+  }
+}

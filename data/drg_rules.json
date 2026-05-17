@@ -1,0 +1,226 @@
+{
+  "MDC_FG1": {
+    "name": "消化系统疾病及功能障碍",
+    "adrg_groups": {
+      "ADRG_G1": {
+        "name": "胃大切手术",
+        "conditions": {
+          "main_diag_prefix": [
+            "K25",
+            "K26",
+            "K27"
+          ],
+          "surgery_required": true,
+          "surgery_codes": [
+            "51.2",
+            "45.6",
+            "45.8"
+          ]
+        },
+        "description": "主要诊断为消化性溃疡且有胃切除相关手术"
+      },
+      "ADRG_G2": {
+        "name": "消化系统保守治疗",
+        "conditions": {
+          "main_diag_prefix": [
+            "K25",
+            "K26",
+            "K27",
+            "K29",
+            "K30"
+          ],
+          "surgery_required": false
+        },
+        "description": "消化系统疾病，无手术操作"
+      },
+      "ADRG_G3": {
+        "name": "阑尾切除手术",
+        "conditions": {
+          "main_diag_prefix": [
+            "K35",
+            "K36",
+            "K37"
+          ],
+          "surgery_required": true,
+          "surgery_codes": [
+            "47.1",
+            "47.2"
+          ]
+        },
+        "description": "阑尾疾病且有阑尾切除手术"
+      }
+    }
+  },
+  "MDC_FG2": {
+    "name": "神经系统疾病及功能障碍",
+    "adrg_groups": {
+      "ADRG_N1": {
+        "name": "颅内手术",
+        "conditions": {
+          "main_diag_prefix": [
+            "I60",
+            "I61",
+            "I62",
+            "I63",
+            "I64"
+          ],
+          "surgery_required": true,
+          "surgery_codes": [
+            "01.2",
+            "01.4",
+            "01.5"
+          ]
+        },
+        "description": "脑血管病且有颅内手术"
+      },
+      "ADRG_N2": {
+        "name": "神经系统保守治疗",
+        "conditions": {
+          "main_diag_prefix": [
+            "I60",
+            "I61",
+            "I63",
+            "I64",
+            "G40",
+            "G41"
+          ],
+          "surgery_required": false
+        },
+        "description": "神经系统疾病，无手术操作"
+      }
+    }
+  },
+  "MDC_FG3": {
+    "name": "心血管系统疾病及功能障碍",
+    "adrg_groups": {
+      "ADRG_C1": {
+        "name": "心脏手术",
+        "conditions": {
+          "main_diag_prefix": [
+            "I21",
+            "I22",
+            "I25"
+          ],
+          "surgery_required": true,
+          "surgery_codes": [
+            "36.1",
+            "36.2",
+            "35.2"
+          ]
+        },
+        "description": "缺血性心脏病且有心脏手术"
+      },
+      "ADRG_C2": {
+        "name": "心血管介入治疗",
+        "conditions": {
+          "main_diag_prefix": [
+            "I21",
+            "I22",
+            "I25"
+          ],
+          "surgery_required": true,
+          "surgery_codes": [
+            "00.6",
+            "36.0",
+            "36.6"
+          ]
+        },
+        "description": "缺血性心脏病且有介入治疗"
+      },
+      "ADRG_C3": {
+        "name": "心血管保守治疗",
+        "conditions": {
+          "main_diag_prefix": [
+            "I10",
+            "I11",
+            "I20",
+            "I21",
+            "I25",
+            "I50"
+          ],
+          "surgery_required": false
+        },
+        "description": "心血管疾病，无手术操作"
+      }
+    }
+  },
+  "MDC_FG4": {
+    "name": "呼吸系统疾病及功能障碍",
+    "adrg_groups": {
+      "ADRG_R1": {
+        "name": "肺部手术",
+        "conditions": {
+          "main_diag_prefix": [
+            "J18",
+            "J40",
+            "J41",
+            "J42",
+            "J43",
+            "J44",
+            "J45"
+          ],
+          "surgery_required": true,
+          "surgery_codes": [
+            "32.1",
+            "32.4",
+            "32.5"
+          ]
+        },
+        "description": "肺部疾病且有肺切除手术"
+      },
+      "ADRG_R2": {
+        "name": "呼吸系统保守治疗",
+        "conditions": {
+          "main_diag_prefix": [
+            "J18",
+            "J40",
+            "J44",
+            "J45",
+            "J46"
+          ],
+          "surgery_required": false
+        },
+        "description": "呼吸系统疾病，无手术操作"
+      }
+    }
+  },
+  "MDC_FG5": {
+    "name": "泌尿系统疾病及功能障碍",
+    "adrg_groups": {
+      "ADRG_U1": {
+        "name": "泌尿系统手术",
+        "conditions": {
+          "main_diag_prefix": [
+            "N10",
+            "N11",
+            "N12",
+            "N20",
+            "N21",
+            "N39"
+          ],
+          "surgery_required": true,
+          "surgery_codes": [
+            "55.1",
+            "55.2",
+            "55.4"
+          ]
+        },
+        "description": "泌尿系统疾病且有泌尿系统手术"
+      },
+      "ADRG_U2": {
+        "name": "泌尿系统保守治疗",
+        "conditions": {
+          "main_diag_prefix": [
+            "N10",
+            "N11",
+            "N20",
+            "N30",
+            "N39"
+          ],
+          "surgery_required": false
+        },
+        "description": "泌尿系统疾病，无手术操作"
+      }
+    }
+  }
+}

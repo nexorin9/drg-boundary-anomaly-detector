@@ -1,0 +1,54 @@
+# Environment and virtual environments
+.env
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Node.js
+node_modules/
+cli/dist/
+cli/node_modules/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+logs/
+data/output/
+data/*.csv
+data/*.json
+!data/drg_rules.json
+*.tmp
+*.temp
+cache/
+.temp/
+
+# Score and metrics (round metadata, not project)
+score.json
+progress.txt
+
+# OS
+.DS_Store
+Thumbs.db

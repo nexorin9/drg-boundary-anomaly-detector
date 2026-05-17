@@ -1,0 +1,386 @@
+{
+  "mdc_list": [
+    {
+      "mdc_code": "MDC_FG1",
+      "mdc_name": "消化系统疾病",
+      "adrg_list": [
+        {
+          "adrg_code": "ADRG_G1",
+          "adrg_name": "胃大部分切除术",
+          "conditions": {
+            "primary_diagnosis_codes": ["K25-K28"],
+            "surgery_codes": ["43.4", "43.5", "43.6", "43.7", "43.8", "43.9"],
+            "description": "主诊断为胃溃疡或胃肿瘤，且进行胃大部分切除手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断在 K25-K28 范围内，但无手术操作或仅有保守治疗操作",
+              "alternative_adrg": "ADRG_G2"
+            },
+            "wrong_surgery": {
+              "description": "主诊断为胃部疾病，但手术操作不属于胃切除术",
+              "alternative_adrg": "ADRG_G3"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_G2",
+          "adrg_name": "胃十二指肠溃疡保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["K25-K28"],
+            "surgery_codes": [],
+            "description": "主诊断为胃十二指肠溃疡，无手术操作"
+          },
+          "boundary_conditions": {
+            "should_surgery": {
+              "description": "主诊断为胃溃疡（K25-K26），住院天数超过14天且伴有出血",
+              "alternative_adrg": "ADRG_G1"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_G3",
+          "adrg_name": "阑尾切除术",
+          "conditions": {
+            "primary_diagnosis_codes": ["K35-K38"],
+            "surgery_codes": ["47.0", "47.1", "47.2", "47.9"],
+            "description": "主诊断为阑尾疾病，且进行阑尾切除手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为阑尾炎（K35-K36），但无手术操作",
+              "alternative_adrg": "ADRG_G4"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_G4",
+          "adrg_name": "阑尾炎保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["K35-K38"],
+            "surgery_codes": [],
+            "description": "主诊断为阑尾疾病，无手术操作"
+          },
+          "boundary_conditions": {}
+        },
+        {
+          "adrg_code": "ADRG_G5",
+          "adrg_name": "腹壁疝手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["K40-K46"],
+            "surgery_codes": ["53.0", "53.1", "53.2", "53.3", "53.4", "53.5", "53.6", "53.7", "53.8", "53.9"],
+            "description": "主诊断为腹壁疝，且进行疝修补手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为腹壁疝（K40），但无手术操作",
+              "alternative_adrg": "ADRG_G6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mdc_code": "MDC_FG2",
+      "mdc_name": "神经系统疾病",
+      "adrg_list": [
+        {
+          "adrg_code": "ADRG_S1",
+          "adrg_name": "颅内肿瘤切除术",
+          "conditions": {
+            "primary_diagnosis_codes": ["C70-C72", "D32-D33"],
+            "surgery_codes": ["01.5", "01.6", "02.01", "02.02", "02.03", "02.04", "02.05", "02.06"],
+            "description": "主诊断为颅内肿瘤或脑膜瘤，且进行颅内肿瘤切除手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为颅内肿瘤，但无手术操作",
+              "alternative_adrg": "ADRG_S2"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_S2",
+          "adrg_name": "脑血管病保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["I60-I69"],
+            "surgery_codes": [],
+            "description": "主诊断为脑血管病，无手术操作"
+          },
+          "boundary_conditions": {
+            "should_surgery": {
+              "description": "主诊断为脑出血（I60-I62），出血量大于30ml",
+              "alternative_adrg": "ADRG_S3"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_S3",
+          "adrg_name": "脑出血手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["I60-I62"],
+            "surgery_codes": ["01.2", "01.3", "01.4", "01.5"],
+            "description": "主诊断为脑出血，且进行血肿清除或开颅手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为脑出血，但出血量小于30ml且无手术",
+              "alternative_adrg": "ADRG_S2"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_S4",
+          "adrg_name": "癫痫手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["G40", "G41"],
+            "surgery_codes": ["01.5", "01.6", "02.09"],
+            "description": "主诊断为癫痫，且进行癫痫手术治疗"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为癫痫，但无手术操作或仅为药物保守治疗",
+              "alternative_adrg": "ADRG_S5"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_S5",
+          "adrg_name": "癫痫保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["G40", "G41"],
+            "surgery_codes": [],
+            "description": "主诊断为癫痫，无手术操作"
+          },
+          "boundary_conditions": {}
+        }
+      ]
+    },
+    {
+      "mdc_code": "MDC_FG3",
+      "mdc_name": "心血管系统疾病",
+      "adrg_list": [
+        {
+          "adrg_code": "ADRG_C1",
+          "adrg_name": "冠脉搭桥手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["I20", "I21", "I22", "I25"],
+            "surgery_codes": ["36.1", "36.2", "36.3"],
+            "description": "主诊断为冠心病或心肌梗死，且进行冠脉搭桥手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为冠心病，但仅进行药物保守治疗或介入治疗",
+              "alternative_adrg": "ADRG_C2"
+            },
+            "wrong_pci": {
+              "description": "主诊断为冠心病，但进行了非冠脉支架介入手术",
+              "alternative_adrg": "ADRG_C3"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_C2",
+          "adrg_name": "冠心病保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["I20-I25"],
+            "surgery_codes": [],
+            "description": "主诊断为冠心病，无冠脉搭桥手术"
+          },
+          "boundary_conditions": {
+            "should_pci": {
+              "description": "主诊断为急性心肌梗死（I21-I22），但未进行任何血运重建",
+              "alternative_adrg": "ADRG_C4"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_C3",
+          "adrg_name": "心脏瓣膜手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["I05-I08", "I34-I37"],
+            "surgery_codes": ["35.0", "35.1", "35.2", "35.3", "35.4", "35.5", "35.6", "35.7", "35.8", "35.9"],
+            "description": "主诊断为心脏瓣膜疾病，且进行瓣膜手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为心脏瓣膜疾病，但无手术操作",
+              "alternative_adrg": "ADRG_C5"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_C4",
+          "adrg_name": "冠脉支架介入手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["I20-I25"],
+            "surgery_codes": ["36.06", "36.07", "00.66"],
+            "description": "主诊断为冠心病，且进行冠脉支架介入手术"
+          },
+          "boundary_conditions": {}
+        },
+        {
+          "adrg_code": "ADRG_C5",
+          "adrg_name": "心律失常保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["I44-I49"],
+            "surgery_codes": [],
+            "description": "主诊断为心律失常，无手术操作"
+          },
+          "boundary_conditions": {}
+        }
+      ]
+    },
+    {
+      "mdc_code": "MDC_FG4",
+      "mdc_name": "呼吸系统疾病",
+      "adrg_list": [
+        {
+          "adrg_code": "ADRG_R1",
+          "adrg_name": "肺切除术",
+          "conditions": {
+            "primary_diagnosis_codes": ["C33", "C34", "D02"],
+            "surgery_codes": ["32.2", "32.3", "32.4", "32.5", "32.6", "32.9"],
+            "description": "主诊断为肺癌或肺部肿瘤，且进行肺切除手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为肺癌，但无手术操作",
+              "alternative_adrg": "ADRG_R2"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_R2",
+          "adrg_name": "肺癌保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["C33", "C34", "D02"],
+            "surgery_codes": [],
+            "description": "主诊断为肺癌，无手术操作"
+          },
+          "boundary_conditions": {}
+        },
+        {
+          "adrg_code": "ADRG_R3",
+          "adrg_name": "胸腔镜手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["J94", "J95", "J98"],
+            "surgery_codes": ["34.06", "34.07", "34.08", "34.09"],
+            "description": "主诊断为胸膜或胸腔疾病，且进行胸腔镜手术"
+          },
+          "boundary_conditions": {}
+        },
+        {
+          "adrg_code": "ADRG_R4",
+          "adrg_name": "肺炎保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["J12-J18"],
+            "surgery_codes": [],
+            "description": "主诊断为肺炎，无手术操作"
+          },
+          "boundary_conditions": {
+            "severe_case": {
+              "description": "主诊断为肺炎（J12-J18），住院天数超过21天或伴有呼吸衰竭",
+              "alternative_adrg": "ADRG_R5"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_R5",
+          "adrg_name": "重症肺炎",
+          "conditions": {
+            "primary_diagnosis_codes": ["J12-J18"],
+            "surgery_codes": [],
+            "complications": ["J96", "R09.2"],
+            "description": "主诊断为肺炎，伴有呼吸衰竭或住院天数超过21天"
+          },
+          "boundary_conditions": {}
+        }
+      ]
+    },
+    {
+      "mdc_code": "MDC_FG5",
+      "mdc_name": "泌尿系统疾病",
+      "adrg_list": [
+        {
+          "adrg_code": "ADRG_U1",
+          "adrg_name": "肾脏切除手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["C64", "C65", "D30"],
+            "surgery_codes": ["55.4", "55.5", "55.6"],
+            "description": "主诊断为肾脏肿瘤或肾癌，且进行肾脏切除手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为肾脏肿瘤，但无手术操作",
+              "alternative_adrg": "ADRG_U2"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_U2",
+          "adrg_name": "肾脏肿瘤保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["C64", "C65", "D30"],
+            "surgery_codes": [],
+            "description": "主诊断为肾脏肿瘤，无手术操作"
+          },
+          "boundary_conditions": {}
+        },
+        {
+          "adrg_code": "ADRG_U3",
+          "adrg_name": "泌尿系结石手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["N20", "N21", "N22", "N23"],
+            "surgery_codes": ["55.0", "55.1", "55.2", "55.3", "59.0", "59.1", "59.2", "59.3", "59.4", "59.5", "59.6", "59.7", "59.8"],
+            "description": "主诊断为泌尿系结石，且进行碎石或取石手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为泌尿系结石，但无手术操作",
+              "alternative_adrg": "ADRG_U4"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_U4",
+          "adrg_name": "泌尿系结石保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["N20", "N21", "N22", "N23"],
+            "surgery_codes": [],
+            "description": "主诊断为泌尿系结石，无手术操作"
+          },
+          "boundary_conditions": {}
+        },
+        {
+          "adrg_code": "ADRG_U5",
+          "adrg_name": "前列腺手术",
+          "conditions": {
+            "primary_diagnosis_codes": ["N40", "N41", "C61"],
+            "surgery_codes": ["60.2", "60.3", "60.4", "60.5", "60.6", "60.7", "60.8", "60.9"],
+            "description": "主诊断为前列腺增生或前列腺癌，且进行前列腺手术"
+          },
+          "boundary_conditions": {
+            "conservative": {
+              "description": "主诊断为前列腺增生，但无手术操作",
+              "alternative_adrg": "ADRG_U6"
+            }
+          }
+        },
+        {
+          "adrg_code": "ADRG_U6",
+          "adrg_name": "前列腺增生保守治疗",
+          "conditions": {
+            "primary_diagnosis_codes": ["N40"],
+            "surgery_codes": [],
+            "description": "主诊断为前列腺增生，无手术操作"
+          },
+          "boundary_conditions": {}
+        }
+      ]
+    }
+  ],
+  "version": "1.0",
+  "description": "简化版 ADRG 分组规则表（用于演示和测试）",
+  "update_date": "2024-01-15"
+}

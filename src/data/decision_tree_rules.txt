@@ -1,0 +1,36 @@
+决策树规则（文本格式）
+============================================================
+
+|--- surgery_count <= 0.50
+|   |--- main_diag_category_code <= 10.50
+|   |   |--- main_diag_category_code <= 5.50
+|   |   |   |--- main_diag_category_code <= 2.50
+|   |   |   |   |--- main_diag_category_code <= 1.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- main_diag_category_code >  1.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- main_diag_category_code >  2.50
+|   |   |   |   |--- class: 0
+|   |   |--- main_diag_category_code >  5.50
+|   |   |   |--- main_diag_category_code <= 9.50
+|   |   |   |   |--- main_diag_category_code <= 8.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- main_diag_category_code >  8.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- main_diag_category_code >  9.50
+|   |   |   |   |--- class: 1
+|   |--- main_diag_category_code >  10.50
+|   |   |--- class: 0
+|--- surgery_count >  0.50
+|   |--- class: 1
+
+
+特征重要性排序
+============================================================
+                feature  importance
+main_diag_category_code    0.528169
+          surgery_count    0.471831
+            gender_code    0.000000
+                    age    0.000000
+     complication_count    0.000000
+   hospitalization_days    0.000000
